@@ -1,0 +1,6 @@
+{
+  "name": "Antixor University DUIMS",
+  "description": "Distributed University Information Management System across three interconnected campuses with optimistic concurrency control, data replication, fault tolerance, and role-based academic portals.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

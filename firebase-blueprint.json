@@ -1,0 +1,243 @@
+{
+  "entities": {
+    "UniversitySettings": {
+      "title": "UniversitySettings",
+      "description": "Configurable public university branding, hero copy, stats, and contact info",
+      "type": "object",
+      "properties": {
+        "universityName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "maxLength": 160 },
+        "heroTitle": { "type": "string", "maxLength": 160 },
+        "heroSubtitle": { "type": "string", "maxLength": 500 },
+        "aboutTitle": { "type": "string", "maxLength": 160 },
+        "aboutDescription": { "type": "string", "maxLength": 1000 },
+        "contactEmail": { "type": "string", "maxLength": 120 },
+        "contactPhone": { "type": "string", "maxLength": 40 },
+        "headquartersAddress": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["universityName", "heroTitle", "contactEmail"]
+    },
+    "UserAccount": {
+      "title": "UserAccount",
+      "description": "Authenticated user account and RBAC role assignment",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 160 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["student", "lecturer", "university_admin", "system_admin"] },
+        "campusId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "isActive": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "role", "campusId", "isActive", "createdAt", "updatedAt"]
+    },
+    "Campus": {
+      "title": "Campus",
+      "description": "Geographically separated university campus node",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "name": { "type": "string", "maxLength": 120 },
+        "city": { "type": "string", "maxLength": 80 },
+        "address": { "type": "string", "maxLength": 240 },
+        "serverStatus": { "type": "string", "enum": ["ONLINE", "OFFLINE", "DEGRADED", "RECOVERING"] },
+        "databaseStatus": { "type": "string", "enum": ["SYNCHRONIZED", "PENDING", "STALE", "OFFLINE"] },
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "serverStatus", "databaseStatus", "version"]
+    },
+    "Programme": {
+      "title": "Programme",
+      "description": "Academic degree or diploma programme offered across campuses",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 32 },
+        "title": { "type": "string", "maxLength": 140 },
+        "category": { "type": "string", "maxLength": 80 },
+        "level": { "type": "string", "enum": ["Undergraduate", "Postgraduate", "Diploma & Certificate", "Online Learning"] },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 800 },
+        "durationYears": { "type": "integer" },
+        "campusIds": { "type": "array" },
+        "version": { "type": "integer" }
+      },
+      "required": ["code", "title", "level", "description", "version"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Authoritative student profile with optimistic concurrency version",
+      "type": "object",
+      "properties": {
+        "studentId": { "type": "string", "maxLength": 40, "pattern": "^[a-zA-Z0-9_\\-/]+$" },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "firstName": { "type": "string", "maxLength": 80 },
+        "middleName": { "type": "string", "maxLength": 80 },
+        "lastName": { "type": "string", "maxLength": 80 },
+        "email": { "type": "string", "maxLength": 160 },
+        "phone": { "type": "string", "maxLength": 40 },
+        "programmeId": { "type": "string", "maxLength": 64 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "campusId": { "type": "string", "maxLength": 64 },
+        "yearOfStudy": { "type": "integer" },
+        "currentSemester": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Active", "Suspended", "Graduated", "Deferred"] },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentId", "firstName", "lastName", "email", "campusId", "status", "version", "createdAt", "updatedAt"]
+    },
+    "Course": {
+      "title": "Course",
+      "description": "Academic course replicated across campus nodes",
+      "type": "object",
+      "properties": {
+        "courseCode": { "type": "string", "maxLength": 32 },
+        "courseName": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "departmentId": { "type": "string", "maxLength": 64 },
+        "programmeId": { "type": "string", "maxLength": 64 },
+        "creditHours": { "type": "integer" },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "semester": { "type": "integer" },
+        "campusId": { "type": "string", "maxLength": 64 },
+        "lecturerId": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Active", "Archived"] },
+        "version": { "type": "integer" }
+      },
+      "required": ["courseCode", "courseName", "creditHours", "campusId", "status", "version"]
+    },
+    "ExaminationResult": {
+      "title": "ExaminationResult",
+      "description": "Controlled examination result record with publication status and versioning",
+      "type": "object",
+      "properties": {
+        "resultId": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "string", "maxLength": 40 },
+        "studentUid": { "type": "string", "maxLength": 128 },
+        "courseCode": { "type": "string", "maxLength": 32 },
+        "examType": { "type": "string", "enum": ["Final Exam", "Midterm", "Practical", "Assignment"] },
+        "marksObtained": { "type": "number" },
+        "maxMarks": { "type": "number" },
+        "grade": { "type": "string", "maxLength": 8 },
+        "academicYear": { "type": "string", "maxLength": 24 },
+        "semester": { "type": "integer" },
+        "lecturerId": { "type": "string", "maxLength": 64 },
+        "campusId": { "type": "string", "maxLength": 64 },
+        "publicationStatus": { "type": "string", "enum": ["Draft", "Approved", "Published"] },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["resultId", "studentId", "courseCode", "marksObtained", "maxMarks", "grade", "publicationStatus", "version", "createdAt", "updatedAt"]
+    },
+    "NewsArticle": {
+      "title": "NewsArticle",
+      "description": "University public news and updates article",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 180 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "content": { "type": "string", "maxLength": 4000 },
+        "publishedDate": { "type": "string", "maxLength": 32 },
+        "campusId": { "type": "string", "maxLength": 64 },
+        "isPublished": { "type": "boolean" }
+      },
+      "required": ["title", "summary", "publishedDate", "isPublished"]
+    },
+    "UniversityEvent": {
+      "title": "UniversityEvent",
+      "description": "Upcoming university workshop, career fair, or campus event",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 600 },
+        "eventDate": { "type": "string", "maxLength": 32 },
+        "timeRange": { "type": "string", "maxLength": 64 },
+        "location": { "type": "string", "maxLength": 120 },
+        "campusId": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["title", "eventDate", "location"]
+    },
+    "Testimonial": {
+      "title": "Testimonial",
+      "description": "Student testimonial displayed on public website",
+      "type": "object",
+      "properties": {
+        "studentName": { "type": "string", "maxLength": 100 },
+        "programme": { "type": "string", "maxLength": 120 },
+        "quote": { "type": "string", "maxLength": 600 },
+        "rating": { "type": "integer" }
+      },
+      "required": ["studentName", "programme", "quote", "rating"]
+    },
+    "SyncEvent": {
+      "title": "SyncEvent",
+      "description": "Durable outbox synchronization event across campus nodes",
+      "type": "object",
+      "properties": {
+        "idempotencyKey": { "type": "string", "maxLength": 128 },
+        "sourceCampus": { "type": "string", "maxLength": 64 },
+        "destinationCampus": { "type": "string", "maxLength": 64 },
+        "recordType": { "type": "string", "maxLength": 64 },
+        "recordId": { "type": "string", "maxLength": 64 },
+        "previousVersion": { "type": "integer" },
+        "currentVersion": { "type": "integer" },
+        "status": { "type": "string", "enum": ["Pending", "Processing", "Synchronized", "Failed", "Conflict detected"] },
+        "errorDetails": { "type": "string", "maxLength": 500 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["idempotencyKey", "sourceCampus", "destinationCampus", "recordType", "recordId", "currentVersion", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/university_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/UniversitySettings" },
+      "description": "Public university configuration and homepage settings"
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserAccount" },
+      "description": "Authenticated user account profiles and role bindings"
+    },
+    "/campuses/{campusId}": {
+      "schema": { "$ref": "#/entities/Campus" },
+      "description": "Campus node metadata and status"
+    },
+    "/programmes/{programmeId}": {
+      "schema": { "$ref": "#/entities/Programme" },
+      "description": "Publicly browsable academic programmes"
+    },
+    "/students/{studentId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Authoritative student academic records"
+    },
+    "/courses/{courseId}": {
+      "schema": { "$ref": "#/entities/Course" },
+      "description": "Academic courses across campuses"
+    },
+    "/examination_results/{resultId}": {
+      "schema": { "$ref": "#/entities/ExaminationResult" },
+      "description": "Examination grades and results with strict RBAC"
+    },
+    "/news/{newsId}": {
+      "schema": { "$ref": "#/entities/NewsArticle" },
+      "description": "Published university news articles"
+    },
+    "/events/{eventId}": {
+      "schema": { "$ref": "#/entities/UniversityEvent" },
+      "description": "Upcoming university events"
+    },
+    "/testimonials/{testimonialId}": {
+      "schema": { "$ref": "#/entities/Testimonial" },
+      "description": "Student testimonials"
+    },
+    "/synchronization_events/{eventId}": {
+      "schema": { "$ref": "#/entities/SyncEvent" },
+      "description": "Replication outbox events between Campus A, B, and C"
+    }
+  }
+}

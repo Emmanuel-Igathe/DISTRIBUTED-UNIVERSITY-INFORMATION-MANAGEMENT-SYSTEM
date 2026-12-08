@@ -1,0 +1,1294 @@
+# MASTER DEVELOPMENT PROMPT: DISTRIBUTED UNIVERSITY INFORMATION MANAGEMENT SYSTEM
+
+## 1. ROLE AND DEVELOPMENT OBJECTIVE
+
+Act as a senior full-stack software engineer, distributed systems architect, database administrator, UI/UX designer, cybersecurity engineer and quality assurance engineer.
+
+Your task is to design and develop a complete, functional, responsive and secure **Distributed University Information Management System (DUIMS)** based on the two uploaded reference materials:
+
+1. `db_design.pdf` – The official Distributed Systems Group Practical Design Exercise.
+2. The uploaded university website screenshot – The visual design and user interface reference.
+
+You must study both references before writing code.
+
+The PDF defines the system's functional and non-functional requirements. The screenshot defines the desired visual direction.
+
+Build a working application, not a static prototype, not a collection of disconnected pages, and not merely a frontend dashboard with dummy buttons.
+
+All important buttons, forms, tables, navigation links, authentication flows, database operations, dashboards and administrative functions must work.
+
+The final application must demonstrate the principles of distributed systems in a practical university environment involving at least THREE geographically separated campuses:
+
+- Campus A
+- Campus B
+- Campus C
+
+Use a configurable university name, logo and campus information rather than permanently hardcoding the reference brand.
+
+---
+
+# 2. TECHNOLOGY STACK AND ARCHITECTURE
+
+Build a modern full-stack application.
+
+Preferred technologies:
+
+### Frontend
+- React
+- TypeScript
+- Tailwind CSS
+- Modern component-based architecture
+- Lucide icons
+- Recharts for dashboard analytics
+- Responsive layouts for desktop, tablets and mobile devices
+
+### Backend
+- Node.js
+- Express.js or an equivalent structured backend framework
+- RESTful API architecture
+- Server-side validation
+- Centralized error handling
+- Secure authentication and authorization middleware
+
+### Database
+Use PostgreSQL, preferably through Supabase if supported by the environment.
+
+The database must support:
+- Relational data modelling.
+- Foreign key constraints.
+- Database transactions.
+- Optimistic concurrency control.
+- Unique constraints.
+- Indexing.
+- Audit logs.
+- Data versioning.
+- Replication tracking.
+- Synchronization status.
+
+Use migrations to create and update the database schema.
+
+### Distributed architecture
+
+Implement a multi-tier client-server architecture with:
+
+1. Presentation layer – React web application.
+2. Application layer – Backend application services.
+3. Data layer – PostgreSQL database and campus replication services.
+
+Design the system around three campus nodes communicating over a secure network.
+
+Each campus must have:
+- Its own campus identity.
+- Campus-specific user access.
+- Campus application service configuration.
+- Campus data replication status.
+- Server health monitoring.
+- Synchronization status.
+
+Use a central authoritative data service alongside campus-level replicated data.
+
+IMPORTANT: Do not falsely describe a single database as three physically independent servers. Where the development environment cannot provision separate database instances, implement a clearly identified distributed-campus simulation with independent logical campus replicas, version tracking, synchronization queues, failure simulation and recovery. Structure the code so physical campus database nodes can be introduced later.
+
+---
+
+# 3. VISUAL DESIGN AND USER EXPERIENCE
+
+The uploaded screenshot is the primary visual reference.
+
+Recreate its overall visual identity while improving usability, accessibility and responsiveness.
+
+## Brand identity
+
+Use a professional university design system.
+
+Primary colours:
+- Deep forest green: #064E3B
+- Dark emerald: #003F32
+- Bright green: #0AA66A
+- White: #FFFFFF
+- Light grey: #F5F8F6
+- Dark navy: #071D2C
+- Muted grey for secondary text.
+
+Typography:
+- Use Inter, Poppins or a similar modern sans-serif font.
+- Large bold headings.
+- Clear readable body text.
+- Consistent font hierarchy.
+
+Design characteristics:
+- Modern university aesthetic.
+- Spacious layouts.
+- Rounded cards.
+- Subtle shadows.
+- Clean navigation.
+- Professional photographs of university buildings, students, classrooms and academic activities.
+- Green gradient hero sections.
+- Smooth hover transitions.
+- Subtle animations.
+- Consistent iconography.
+
+Do not make the interface look like a generic admin template.
+
+The public-facing website must closely resemble the supplied screenshot.
+
+## 3.1 Public homepage
+
+Create the following homepage sections:
+
+### A. Navigation bar
+
+Include:
+- University logo.
+- University name.
+- Home.
+- Programmes.
+- Admissions.
+- Campus Life.
+- About Us.
+- News.
+- Search icon.
+- Apply Now button.
+- Login button or login access.
+
+Make the navigation responsive with a mobile menu.
+
+### B. Hero section
+
+Use a large two-column hero section.
+
+Left side:
+- Small introductory label: LEARN • GROW • BUILD YOUR FUTURE.
+- Large heading: "Your Dream Education Starts Here."
+- Supporting university introduction.
+- Explore Programmes button.
+- Virtual Campus Tour button.
+
+Right side:
+- High-quality image of a university student with books or a laptop.
+- University campus building in the background.
+- Professional image overlay treatment.
+
+### C. University statistics
+
+Create four statistics cards:
+
+- Top Ranked University.
+- 50+ Academic Programmes.
+- 10,000+ Students Enrolled.
+- 95% Graduate Employment Rate.
+
+These should be configurable and loaded from the database where applicable. Use clearly labelled sample figures until real institutional data is entered.
+
+### D. Academic programmes
+
+Display programme cards in a responsive grid.
+
+Include:
+- Computer Science & IT.
+- Business Administration.
+- Engineering.
+- Arts & Design.
+- Health Sciences.
+- Social Sciences.
+
+Each card should contain:
+- Programme image.
+- Programme title.
+- Short description.
+- Qualification level.
+- Explore button.
+
+Programme information must come from the database.
+
+### E. About the university
+
+Create a two-column section:
+- University campus image.
+- Heading: "A Place to Learn, Grow and Belong."
+- University introduction.
+- Campus facilities.
+- Expert faculty.
+- Student opportunities.
+- Discover More button.
+
+### F. News and updates
+
+Create a dynamic news section with:
+- News image.
+- Headline.
+- Publication date.
+- Short description.
+- Read More link.
+
+Administrators should be able to publish and manage news from the management portal.
+
+### G. Testimonials
+
+Create a student testimonial carousel with:
+- Student profile photo.
+- Student name.
+- Programme.
+- Testimonial.
+- Rating.
+
+Testimonials must be manageable from the administration portal.
+
+### H. Upcoming events
+
+Display:
+- Event date.
+- Event title.
+- Event description.
+- Event image.
+- Registration or details link.
+
+### I. Call to action
+
+Create a large green section:
+
+"Ready to Start Your Journey at [University Name]?"
+
+Include:
+- Apply Now.
+- Explore Programmes.
+
+### J. Footer
+
+Include:
+- University logo.
+- Short introduction.
+- Quick links.
+- Academic programmes.
+- Contact information.
+- Campus addresses.
+- Social media links.
+- Copyright notice.
+
+---
+
+# 4. AUTHENTICATION AND USER MANAGEMENT
+
+Implement a fully functional authentication system.
+
+Users must log in using valid credentials.
+
+Support these four roles:
+
+1. Student.
+2. Lecturer.
+3. University Administrator.
+4. System Administrator.
+
+Implement role-based access control (RBAC).
+
+Users must only see the features and information they are authorized to access.
+
+## Authentication features
+
+- Login.
+- Logout.
+- Secure password hashing.
+- Password reset.
+- Session management.
+- Protected routes.
+- Authentication validation.
+- Account activation and deactivation.
+- Login history.
+- Failed login tracking.
+
+Never store plain-text passwords.
+
+## User management
+
+System administrators should be able to:
+- Create users.
+- Edit user details.
+- Assign roles.
+- Assign campus access.
+- Activate or deactivate accounts.
+- Reset passwords securely.
+- Review user activity.
+- Manage permissions.
+
+Include a user profile page.
+
+---
+
+# 5. ROLE-BASED DASHBOARDS
+
+Create a different dashboard for each user role.
+
+## 5.1 Student dashboard
+
+Students should be able to:
+
+- View their personal information.
+- View student registration details.
+- View their registered courses.
+- View examination results.
+- View academic progress.
+- View their assigned campus.
+- Update permitted personal details.
+- View announcements.
+- View their academic history.
+
+Dashboard widgets:
+- Welcome message.
+- Student identification number.
+- Programme.
+- Campus.
+- Current semester.
+- Registered courses.
+- Recent examination results.
+- Academic performance overview.
+- Recent announcements.
+
+Students must only access their own records and information explicitly authorized to them.
+
+## 5.2 Lecturer dashboard
+
+Lecturers should be able to:
+
+- View assigned courses.
+- View students registered for their courses.
+- Access authorized student information.
+- Enter examination marks.
+- Update examination results where authorized.
+- View class performance.
+- View course information.
+- View relevant announcements.
+
+Include:
+- Assigned courses.
+- Student count.
+- Pending marks submission.
+- Recent academic activities.
+- Course performance summaries.
+
+Lecturers must not modify unrelated student records or access unauthorized examination information.
+
+## 5.3 University administrator dashboard
+
+University administrators should be able to:
+
+- Manage student records.
+- Register students.
+- Edit student information.
+- Manage courses.
+- Manage lecturer information.
+- Assign lecturers to courses.
+- Manage examination information.
+- Manage academic records.
+- View campus reports.
+- Manage university announcements.
+
+Include:
+- Total students.
+- Total lecturers.
+- Total courses.
+- Total examination records.
+- Campus distribution.
+- Recent registrations.
+- Academic activity charts.
+
+Administrators should have access based on their assigned permissions and campus scope.
+
+## 5.4 System administrator dashboard
+
+This dashboard is responsible for the entire distributed infrastructure.
+
+Include the following sections:
+
+**System Overview**
+- Total campuses.
+- Online campus servers.
+- Offline campus servers.
+- Total users.
+- Database health.
+- Replication health.
+- Pending synchronization operations.
+
+**Campus Management**
+- Campus A.
+- Campus B.
+- Campus C.
+- Server status.
+- Database status.
+- Network connectivity.
+- Last synchronization time.
+
+**Infrastructure Monitoring**
+- Application server health.
+- Database health.
+- API response time.
+- Network latency.
+- Request throughput.
+- Server availability.
+
+**Security Management**
+- User accounts.
+- Role permissions.
+- Login attempts.
+- Audit logs.
+- Security events.
+
+**Backup and Recovery**
+- Backup history.
+- Backup status.
+- Recovery operations.
+- Synchronization recovery.
+
+---
+
+# 6. CORE DATABASE MANAGEMENT MODULES
+
+Implement fully functional CRUD operations.
+
+CRUD means Create, Read, Update and Delete.
+
+All operations must be connected to the real backend and database.
+
+## 6.1 Student management
+
+Create a student management module.
+
+Student fields:
+
+- Student ID.
+- First name.
+- Middle name.
+- Last name.
+- Email.
+- Phone number.
+- Gender.
+- Date of birth.
+- Address.
+- Admission date.
+- Programme.
+- Department.
+- Campus.
+- Year of study.
+- Current semester.
+- Student status.
+
+Features:
+- Register student.
+- View all students.
+- Search by student ID.
+- Search by name.
+- Filter by campus.
+- Filter by programme.
+- Edit student information.
+- View individual student profiles.
+- Update student status.
+- Export student records.
+- View record version.
+- View record update history.
+
+Prevent duplicate student IDs and duplicate registrations.
+
+## 6.2 Course management
+
+Course fields:
+
+- Course code.
+- Course name.
+- Course description.
+- Department.
+- Programme.
+- Credit hours.
+- Academic year.
+- Semester.
+- Campus.
+- Assigned lecturer.
+- Course status.
+
+Features:
+- Add courses.
+- Edit courses.
+- Delete or archive courses.
+- Search courses.
+- Assign lecturers.
+- Register students for courses.
+- View enrolled students.
+- Filter by campus and programme.
+
+## 6.3 Lecturer management
+
+Lecturer fields:
+
+- Lecturer ID.
+- First name.
+- Last name.
+- Email.
+- Phone number.
+- Department.
+- Specialization.
+- Assigned courses.
+- Campus.
+- Employment status.
+
+Features:
+- Add lecturer.
+- Edit lecturer.
+- View lecturer profile.
+- Assign courses.
+- Search lecturers.
+- Filter by campus.
+- Manage lecturer status.
+
+## 6.4 Examination result management
+
+Result fields:
+
+- Result ID.
+- Student ID.
+- Course code.
+- Examination type.
+- Marks obtained.
+- Maximum marks.
+- Grade.
+- Academic year.
+- Semester.
+- Lecturer ID.
+- Campus.
+- Publication status.
+- Record version.
+
+Features:
+- Enter marks.
+- Edit marks where authorized.
+- Calculate grades using configurable grading rules.
+- View examination results.
+- Search by student.
+- Filter by course.
+- Filter by semester.
+- Publish approved results.
+- Maintain result history.
+- Track who entered or changed marks.
+
+IMPORTANT:
+Examination results must use controlled updates and stricter permissions.
+
+Students must only view published results.
+
+---
+
+# 7. DISTRIBUTED SYSTEM IMPLEMENTATION
+
+This is one of the most important parts of the project.
+
+The implementation must demonstrate the concepts described in the uploaded PDF.
+
+## 7.1 Three-campus architecture
+
+Implement:
+
+Campus A:
+- Students.
+- Lecturers.
+- Administrators.
+- Application service.
+- Campus database replica.
+
+Campus B:
+- Students.
+- Lecturers.
+- Administrators.
+- Application service.
+- Campus database replica.
+
+Campus C:
+- Students.
+- Lecturers.
+- Administrators.
+- Application service.
+- Campus database replica.
+
+All campuses communicate through secure distributed services.
+
+A central authoritative data service manages authoritative records and coordinates synchronization.
+
+The architecture should be extensible to additional campuses.
+
+## 7.2 Resource distribution
+
+Use the following distribution policies:
+
+| Resource | Distribution strategy |
+|---|---|
+| Student records | Replicated with controlled updates |
+| Course information | Replicated |
+| Lecturer information | Replicated |
+| Examination results | Replicated with controlled updates |
+
+Frequently accessed data should be available to authorized users across campuses.
+
+Maintain a central authoritative source for controlled records.
+
+## 7.3 Data synchronization
+
+Implement a synchronization service.
+
+When a record changes:
+
+1. Validate the update.
+2. Commit the transaction.
+3. Increase the record version.
+4. Record the update in an audit log.
+5. Add a synchronization event to a durable queue or outbox.
+6. Send the update to campus replicas.
+7. Confirm successful synchronization.
+8. Update synchronization status.
+9. Retry failed synchronization operations.
+
+Provide a synchronization management page.
+
+Display:
+- Source campus.
+- Destination campus.
+- Record type.
+- Record identifier.
+- Previous version.
+- Current version.
+- Synchronization status.
+- Timestamp.
+- Error details.
+
+Statuses:
+- Pending.
+- Processing.
+- Synchronized.
+- Failed.
+- Conflict detected.
+
+Prevent duplicate synchronization events using idempotency keys.
+
+Do not silently discard failed synchronization events.
+
+## 7.4 Concurrency control and consistency
+
+Implement optimistic concurrency control with record versioning.
+
+Every shared record must have a version number or equivalent concurrency token.
+
+Example:
+
+Campus A reads student record version 5.
+
+Campus B also reads student record version 5.
+
+Campus A updates the student's programme.
+
+The authoritative database commits version 6.
+
+Campus B attempts to update the old version 5.
+
+The system must detect that version 5 is stale and reject the conflicting update instead of overwriting version 6.
+
+Display a clear conflict message:
+
+"This record has been modified by another campus. Please refresh and review the latest information before submitting your changes."
+
+Provide:
+- Conflict detection.
+- Conflict logs.
+- Rejection of stale updates.
+- Retry using the latest version.
+- Record update history.
+- Transaction rollback on failure.
+
+Use database transactions to protect related operations.
+
+For examination results, implement stricter update rules and prevent unauthorized overwrites.
+
+## 7.5 Fault tolerance and failure recovery
+
+Build a campus server monitoring and failure simulation module.
+
+The system must demonstrate what happens when one campus server becomes unavailable.
+
+Provide a system administrator control:
+
+"Simulate Campus Failure"
+
+Allow the administrator to select Campus A, B or C.
+
+When a campus fails:
+
+1. Change the campus server status to OFFLINE.
+2. Prevent new requests from being routed to that failed node.
+3. Redirect eligible read requests to another healthy campus replica.
+4. Preserve access to available replicated information.
+5. Queue permitted updates for later synchronization.
+6. Log the failure event.
+7. Display the affected campus and failure time.
+
+Provide a recovery control:
+
+"Restore Campus Server"
+
+When a failed campus returns:
+
+1. Detect that the campus is online.
+2. Identify updates missed during the outage.
+3. Retrieve missing synchronization events.
+4. Synchronize missing changes.
+5. Check record versions and consistency.
+6. Update the campus replica.
+7. Mark synchronization as complete.
+8. Restore normal operation.
+
+Do not allow the simulation to overwrite newer data with stale records.
+
+Clearly distinguish simulated infrastructure failure from an actual physical server failure.
+
+## 7.6 Backup and recovery
+
+Implement database backup management.
+
+Include:
+- Manual backup initiation.
+- Backup history.
+- Backup timestamps.
+- Backup status.
+- Backup metadata.
+- Recovery operation records.
+- Administrative recovery controls.
+
+Where the environment supports actual database backups, implement them. Otherwise, implement a functional export/import recovery mechanism and clearly label its limitations.
+
+---
+
+# 8. SECURITY IMPLEMENTATION
+
+Security must apply across the entire application.
+
+Implement:
+
+### Authentication
+- Secure login.
+- Password hashing.
+- Session security.
+- Password reset.
+- Login attempt tracking.
+
+### Authorization
+Use role-based access control.
+
+Permissions:
+
+Student:
+- Own profile.
+- Own registered courses.
+- Published examination results.
+
+Lecturer:
+- Assigned courses.
+- Authorized students.
+- Authorized examination result entry and updates.
+
+University administrator:
+- Authorized academic and administrative records within assigned scope.
+
+System administrator:
+- User accounts.
+- Permissions.
+- Infrastructure.
+- Monitoring.
+- Recovery.
+
+### Confidentiality
+Prevent unauthorized users from viewing sensitive information.
+
+### Integrity
+Prevent unauthorized modifications of student records and examination results.
+
+### Secure communication
+Use HTTPS in production and secure API communication.
+
+### Access control
+Apply authorization checks on the backend, not only by hiding frontend buttons.
+
+### Additional security
+- Input validation.
+- SQL injection protection.
+- XSS protection.
+- CSRF protection where applicable.
+- Secure environment variables.
+- Rate limiting.
+- Audit trails.
+- Account lockout or throttling for repeated failed logins.
+
+Never expose database credentials, private keys or service-role secrets in frontend code.
+
+---
+
+# 9. DATABASE DESIGN
+
+Create a normalized relational database.
+
+At minimum, include these tables:
+
+1. users
+2. roles
+3. permissions
+4. user_roles
+5. campuses
+6. departments
+7. programmes
+8. students
+9. lecturers
+10. courses
+11. course_registrations
+12. lecturer_courses
+13. examinations
+14. examination_results
+15. announcements
+16. news
+17. events
+18. testimonials
+19. campus_servers
+20. campus_replicas
+21. synchronization_events
+22. synchronization_logs
+23. record_conflicts
+24. audit_logs
+25. server_health_logs
+26. backup_logs
+27. notifications
+28. system_settings
+
+Use appropriate:
+- Primary keys.
+- Foreign keys.
+- Unique constraints.
+- Check constraints.
+- Indexes.
+- Created timestamps.
+- Updated timestamps.
+- Version fields on replicated records.
+
+Create relationships correctly.
+
+For example:
+- A student belongs to a campus.
+- A student belongs to a programme.
+- A course belongs to a department.
+- A lecturer can teach multiple courses.
+- A student can register for multiple courses.
+- An examination result belongs to a student and course.
+- A campus has an associated application server and replica.
+
+Include seed data for:
+- Three campuses.
+- Sample programmes.
+- Sample departments.
+- Sample courses.
+- Sample lecturers.
+- Sample students.
+- Sample examination records.
+- Sample users for all four roles.
+
+Use clearly identified demonstration data.
+
+---
+
+# 10. SYSTEM MONITORING AND PERFORMANCE EVALUATION
+
+Build a dedicated performance monitoring module based on the PDF.
+
+Implement the following measurable indicators.
+
+## 10.1 Response time
+
+Formula:
+
+Response Time = Response Completion Time - Request Time
+
+Measure common operations:
+- Login.
+- Search student.
+- Retrieve examination results.
+- Update student record.
+- Retrieve course information.
+
+Display response times in milliseconds.
+
+## 10.2 Availability
+
+Formula:
+
+Availability = (Uptime / Total Observed Time) × 100
+
+Display campus availability and overall system availability.
+
+## 10.3 Throughput
+
+Formula:
+
+Throughput = Number of Successfully Processed Requests / Time
+
+Track successful requests over a configurable measurement period.
+
+## 10.4 Network latency
+
+Measure the delay involved in communication between campus services.
+
+Record request and response timing between campus nodes.
+
+## 10.5 Failure recovery time
+
+Formula:
+
+Failure Recovery Time = Time Service Restored - Time Failure Detected
+
+Record actual simulation events and calculate recovery time.
+
+Display:
+- Performance charts.
+- Campus comparison.
+- Historical trends.
+- Recent server failures.
+- Synchronization performance.
+- Request processing statistics.
+
+Do not generate random numbers and present them as real performance measurements. Use measured application events or clearly labelled demonstration data.
+
+---
+
+# 11. ADMINISTRATIVE INTERFACE AND NAVIGATION
+
+Create a consistent dashboard layout for authenticated users.
+
+Sidebar navigation should adapt to the logged-in role.
+
+Suggested navigation:
+
+**Overview**
+- Dashboard.
+
+**Academic Management**
+- Students.
+- Courses.
+- Lecturers.
+- Course Registration.
+- Examinations.
+- Results.
+
+**Distributed System**
+- Campus Management.
+- Campus Servers.
+- Data Replication.
+- Synchronization.
+- Conflict Management.
+- Failure Simulation.
+- Recovery Management.
+
+**System Administration**
+- User Management.
+- Roles and Permissions.
+- Audit Logs.
+- Backup Management.
+- Performance Monitoring.
+- System Settings.
+
+**Communication**
+- Announcements.
+- News.
+- Events.
+- Notifications.
+
+Include:
+- Search functionality.
+- User profile dropdown.
+- Notifications.
+- Breadcrumbs.
+- Tables with pagination.
+- Sorting.
+- Filtering.
+- Confirmation dialogs.
+- Loading states.
+- Empty states.
+- Error messages.
+- Success notifications.
+
+---
+
+# 12. PUBLIC WEBSITE CONTENT MANAGEMENT
+
+Allow authorized university administrators to manage public website content.
+
+Create management interfaces for:
+
+- University information.
+- Logo.
+- Academic programmes.
+- Campus information.
+- News articles.
+- Testimonials.
+- Upcoming events.
+- Contact details.
+- Homepage statistics.
+
+The public website must retrieve its dynamic content from the backend.
+
+An administrator should be able to publish a news article and see it appear on the public website.
+
+An administrator should be able to create a programme and see it appear on the programmes section.
+
+---
+
+# 13. FUNCTIONALITY AND INTERACTION REQUIREMENTS
+
+Every visible interactive element must work.
+
+Examples:
+
+- Explore Programmes navigates to programmes.
+- Apply Now opens the application process.
+- Login opens the authentication page.
+- Search filters actual records.
+- Add Student opens a working registration form.
+- Save persists changes to the database.
+- Edit loads the selected record.
+- Delete performs a permission-checked deletion or archival.
+- Export generates a real file.
+- Notifications display relevant events.
+- Campus selection filters relevant data.
+- Charts use actual stored data.
+- Failure simulation changes campus status.
+- Recovery synchronizes missed updates.
+- Synchronization buttons perform real synchronization actions.
+
+Never create buttons that do nothing.
+
+Never use hardcoded frontend arrays as a replacement for database operations.
+
+If a feature cannot be implemented due to platform limitations, explain the limitation and implement the closest functional alternative.
+
+---
+
+# 14. USER INTERFACE ROUTES
+
+Create well-organized application routes.
+
+Public routes:
+
+- /
+- /about
+- /programmes
+- /programmes/:id
+- /admissions
+- /campuses
+- /news
+- /news/:id
+- /events
+- /contact
+- /login
+- /apply
+
+Student routes:
+
+- /student/dashboard
+- /student/profile
+- /student/courses
+- /student/results
+- /student/announcements
+
+Lecturer routes:
+
+- /lecturer/dashboard
+- /lecturer/courses
+- /lecturer/students
+- /lecturer/examinations
+- /lecturer/results
+
+University administrator routes:
+
+- /admin/dashboard
+- /admin/students
+- /admin/courses
+- /admin/lecturers
+- /admin/registrations
+- /admin/examinations
+- /admin/results
+- /admin/announcements
+- /admin/content
+
+System administrator routes:
+
+- /system/dashboard
+- /system/campuses
+- /system/servers
+- /system/replication
+- /system/synchronization
+- /system/conflicts
+- /system/failures
+- /system/recovery
+- /system/users
+- /system/roles
+- /system/audit-logs
+- /system/backups
+- /system/performance
+- /system/settings
+
+Protect all routes according to the user's role and permissions.
+
+---
+
+# 15. TESTING AND VALIDATION
+
+Do not consider the project complete until the major workflows have been tested.
+
+Test these scenarios:
+
+### Test 1: Authentication
+- Student logs in.
+- Student can access their dashboard.
+- Student cannot access system administrator routes.
+- Invalid credentials are rejected.
+
+### Test 2: Student registration
+- Administrator registers a student at Campus A.
+- Student record is saved.
+- Record is visible to authorized users.
+- Duplicate student IDs are rejected.
+
+### Test 3: Course management
+- Administrator creates a course.
+- Lecturer is assigned.
+- Student registers for the course.
+- Course information appears on the student's dashboard.
+
+### Test 4: Examination management
+- Lecturer enters marks.
+- Results are saved.
+- Authorized administrator approves or publishes results.
+- Student can view published results.
+
+### Test 5: Data synchronization
+- Update a student record at Campus A.
+- Synchronize the record.
+- Verify that Campus B and Campus C receive the update.
+- Confirm the correct record version.
+
+### Test 6: Concurrent updates
+- Campus A and Campus B retrieve version 5.
+- Campus A updates and commits version 6.
+- Campus B attempts to submit an update based on version 5.
+- The system rejects the stale update.
+- Campus B retrieves the latest version and retries.
+
+### Test 7: Server failure
+- Simulate Campus B failure.
+- Confirm Campus B becomes offline.
+- Confirm eligible services remain accessible through healthy nodes.
+- Confirm failed synchronization operations are queued.
+
+### Test 8: Recovery
+- Restore Campus B.
+- Process missed synchronization events.
+- Verify that Campus B receives the latest records.
+- Confirm consistency across campuses.
+
+### Test 9: Authorization
+- Attempt unauthorized access to examination results.
+- Confirm access is denied.
+- Confirm the attempt is logged.
+
+### Test 10: Performance
+- Execute common operations.
+- Measure response time.
+- Calculate throughput.
+- Track availability.
+- Measure failure recovery time.
+
+Fix errors discovered during testing.
+
+---
+
+# 16. DEVELOPMENT RULES
+
+Follow these rules throughout development:
+
+1. Start by analyzing the uploaded PDF and screenshot.
+2. Create the database schema before implementing dependent modules.
+3. Establish the backend API architecture.
+4. Implement authentication and authorization.
+5. Implement core academic management.
+6. Implement distributed system services.
+7. Implement fault tolerance and synchronization.
+8. Build the public website and management interfaces.
+9. Connect all frontend components to the backend.
+10. Test all important workflows.
+11. Fix runtime errors, build errors and broken functionality.
+12. Ensure the project can be run and deployed.
+
+Use reusable components and clean folder organization.
+
+Keep frontend, backend, database and distributed services logically separated.
+
+Use environment variables for configuration.
+
+Include:
+- README.md.
+- Installation instructions.
+- Environment variable example.
+- Database migration files.
+- Seed scripts.
+- API documentation.
+- Test instructions.
+- Deployment instructions.
+
+Do not leave unfinished placeholder components.
+
+Do not claim that an external service, database, backup or physical distributed server is working unless it has actually been configured and tested.
+
+---
+
+# 17. FINAL EXPECTED DELIVERABLE
+
+Deliver a complete working Distributed University Information Management System with:
+
+1. A professional public university website matching the uploaded screenshot.
+2. A working authentication system.
+3. Four role-based dashboards.
+4. Student management.
+5. Course management.
+6. Lecturer management.
+7. Examination and results management.
+8. Three-campus management.
+9. Distributed data synchronization.
+10. Optimistic concurrency control.
+11. Record versioning.
+12. Conflict detection and resolution.
+13. Campus server monitoring.
+14. Failure simulation.
+15. Fault recovery.
+16. Database backup and recovery.
+17. Role-based security.
+18. Audit logs.
+19. Performance monitoring.
+20. Dynamic website content management.
+21. Responsive mobile-friendly interfaces.
+22. Documentation and deployment instructions.
+
+The application must be suitable for demonstrating the Distributed Systems Group Practical Design Exercise.
+
+## FINAL INSTRUCTION
+
+Do not stop after generating the homepage.
+
+Do not stop after generating the dashboards.
+
+Do not create a visually impressive interface with non-functional controls.
+
+Develop the application incrementally, verify the database connection, test the backend endpoints, connect the frontend to the backend and implement the distributed system workflows.
+
+Prioritize correctness, functionality, security, data consistency and fault tolerance alongside visual quality.
+
+The final result should look like a professional university platform while functioning as a genuine distributed university information management system.
+
+Begin by analyzing the reference materials and presenting a concise implementation plan, architecture and database schema. Then proceed to build the actual application.
